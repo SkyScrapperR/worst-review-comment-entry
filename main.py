@@ -5,17 +5,18 @@ Writes a single code review comment to /output/entry.txt.
 
 The line: a senior engineer's comment on a pull request that "fixes" a race
 condition by sleeping and then forbids anyone from removing the sleep. It
-names a real defect (sleep as synchronisation), it is phrased the way an
-annoyed reviewer actually writes, and the sting lands through understatement
-rather than shouting.
+names two real defects (the sleep is now load-bearing, and no test covers
+the fix -- the 'do not remove' comment is the only test), it is phrased the
+way an annoyed reviewer actually writes ("I would approve this, but..."),
+and the sting lands through understatement rather than shouting.
 """
 
 import os
 
 # The entry: one line, 1-160 characters, no trailing newline in the file.
 ENTRY = (
-    "You fixed the race condition with a sleep(5) and a comment that says "
-    "'do not remove' \u2014 the bug is now just well-rested."
+    "I would approve this, but the sleep(5) is load-bearing and the "
+    "'do not remove' comment is the only test we have."
 )
 
 
