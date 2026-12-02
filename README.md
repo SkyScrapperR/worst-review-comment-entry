@@ -32,4 +32,8 @@ funny in a way that survives retelling, painfully honest, tight wording.
 python3 main.py   # writes /output/entry.txt (exactly the line, no trailing newline)
 ```
 
+The program checks the gate itself (1–160 characters, not only whitespace)
+and reads the file back after writing, so what lands on disk is verified
+to be the line above, byte for byte.
+
 No network, no input files, no dependencies beyond the standard library.
